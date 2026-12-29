@@ -1,0 +1,221 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --mc-bg: #f2f4f9;
+  --mc-surface: #ffffff;
+  --mc-surface-2: #f6f8fc;
+  --mc-surface-3: #ebeff7;
+  --mc-ink: #101828;
+  --mc-ink-2: #475467;
+  --mc-ink-3: #8992a6;
+  --mc-line: #e2e7f1;
+  --mc-line-strong: #cbd5e2;
+  --mc-brand: #0e9f7a;
+  --mc-brand-600: #0b8466;
+  --mc-brand-soft: #e0f6ef;
+  --mc-ok: #0e9f7a;
+  --mc-ok-soft: #dff6ee;
+  --mc-warn: #b86e00;
+  --mc-warn-soft: #fdf1d8;
+  --mc-danger: #d13b3b;
+  --mc-danger-soft: #fde6e6;
+  --mc-info: #2f6fed;
+  --mc-info-soft: #e6efff;
+  --mc-shadow: 0 1px 2px rgb(16 24 40 / 0.04), 0 10px 28px -14px rgb(16 24 40 / 0.16);
+  --mc-tile-face: linear-gradient(180deg, #ffffff 0%, #f4f0e3 100%);
+  color-scheme: light;
+}
+
+.dark {
+  --mc-bg: #0a0e15;
+  --mc-surface: #111825;
+  --mc-surface-2: #172031;
+  --mc-surface-3: #1f2a3e;
+  --mc-ink: #eef2f9;
+  --mc-ink-2: #a9b4c8;
+  --mc-ink-3: #6d7a91;
+  --mc-line: #223048;
+  --mc-line-strong: #33455f;
+  --mc-brand: #23c79b;
+  --mc-brand-600: #16b088;
+  --mc-brand-soft: #0e2f2a;
+  --mc-ok: #2fd1a4;
+  --mc-ok-soft: #0e2f2a;
+  --mc-warn: #f0a93b;
+  --mc-warn-soft: #33270f;
+  --mc-danger: #f06464;
+  --mc-danger-soft: #361a1d;
+  --mc-info: #6a9bff;
+  --mc-info-soft: #16264a;
+  --mc-shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 16px 36px -18px rgb(0 0 0 / 0.65);
+  --mc-tile-face: linear-gradient(180deg, #fbfaf6 0%, #e9e4d4 100%);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--mc-bg);
+  --color-surface: var(--mc-surface);
+  --color-surface-2: var(--mc-surface-2);
+  --color-surface-3: var(--mc-surface-3);
+  --color-ink: var(--mc-ink);
+  --color-ink-2: var(--mc-ink-2);
+  --color-ink-3: var(--mc-ink-3);
+  --color-line: var(--mc-line);
+  --color-line-strong: var(--mc-line-strong);
+  --color-brand: var(--mc-brand);
+  --color-brand-600: var(--mc-brand-600);
+  --color-brand-soft: var(--mc-brand-soft);
+  --color-ok: var(--mc-ok);
+  --color-ok-soft: var(--mc-ok-soft);
+  --color-warn: var(--mc-warn);
+  --color-warn-soft: var(--mc-warn-soft);
+  --color-danger: var(--mc-danger);
+  --color-danger-soft: var(--mc-danger-soft);
+  --color-info: var(--mc-info);
+  --color-info-soft: var(--mc-info-soft);
+  --font-sans: 'Inter', 'Segoe UI Variable Text', 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI',
+    'Microsoft YaHei', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Cascadia Mono', 'SFMono-Regular', Consolas, monospace;
+  --font-emoji: 'Segoe UI Emoji', 'Noto Color Emoji', 'Apple Color Emoji', sans-serif;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    @apply bg-bg font-sans text-ink antialiased;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--mc-line-strong) transparent;
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--mc-brand) 24%, transparent);
+  }
+
+  button:not(:disabled),
+  [role='switch']:not(:disabled) {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+}
+
+/* Decorative page backdrop: soft brand/info glows behind the content. */
+.mc-backdrop {
+  background-image:
+    radial-gradient(1100px 480px at 88% -12%, color-mix(in srgb, var(--mc-brand) 13%, transparent), transparent 62%),
+    radial-gradient(900px 420px at -5% 0%, color-mix(in srgb, var(--mc-info) 10%, transparent), transparent 58%);
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+.mc-card {
+  box-shadow: var(--mc-shadow);
+}
+
+.mc-tile {
+  background: var(--mc-tile-face);
+  box-shadow:
+    inset 0 -2px 0 rgb(0 0 0 / 0.08),
+    inset 0 1px 0 rgb(255 255 255 / 0.9),
+    0 2px 5px -1px rgb(15 23 42 / 0.28);
+}
+
+.mc-terminal {
+  background: #0a101b;
+  color: #cfd9ea;
+  color-scheme: dark;
+}
+
+.mc-fade-up {
+  animation: mc-fade-up 0.24s ease-out both;
+}
+
+.mc-pop {
+  animation: mc-pop 0.18s ease-out both;
+}
+
+@keyframes mc-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes mc-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Styled container for the backend-sanitized online help HTML. */
+.mc-prose {
+  @apply text-sm leading-relaxed text-ink-2;
+}
+.mc-prose h1,
+.mc-prose h2,
+.mc-prose h3 {
+  @apply mt-5 mb-2 font-semibold text-ink;
+}
+.mc-prose h1 {
+  @apply mt-0 text-xl;
+}
+.mc-prose h2 {
+  @apply text-lg;
+}
+.mc-prose h3 {
+  @apply text-base;
+}
+.mc-prose p {
+  @apply my-2.5;
+}
+.mc-prose ul {
+  @apply my-2.5 list-disc pl-5;
+}
+.mc-prose ol {
+  @apply my-2.5 list-decimal pl-5;
+}
+.mc-prose li {
+  @apply my-1;
+}
+.mc-prose a {
+  @apply text-brand underline decoration-brand/40 underline-offset-2 hover:decoration-brand;
+}
+.mc-prose i,
+.mc-prose code {
+  @apply rounded-md bg-surface-3 px-1.5 py-0.5 font-mono text-[0.85em] not-italic text-ink;
+}
+.mc-prose strong,
+.mc-prose b {
+  @apply font-semibold text-ink;
+}
+.mc-prose hr {
+  @apply my-4 border-line;
+}
+.mc-prose blockquote {
+  @apply my-3 border-l-2 border-brand/50 pl-3 text-ink-3;
+}
+.mc-prose img {
+  @apply hidden;
+}

@@ -1,29 +1,55 @@
+# Python
 __pycache__/
-dist/
-build/
-.env
+*.py[cod]
+# vendored native engine (Mortal riichi wheel)
+!backend/src/mahjong_copilot/_vendor/riichi/*.pyd
 .venv/
 venv/
-.vscode/
-.idea/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
 
+# Node
+node_modules/
+frontend/dist/
+frontend/coverage/
+*.tsbuildinfo
+
+# Rust / Tauri
+apps/desktop/src-tauri/target/
+apps/desktop/src-tauri/gen/
+
+# Build outputs
+build/
+dist/
+*.spec
+
+# Runtime data
+backend/log/
+backend/temp/
+backend/browser_data/
+backend/mitm_config/
+backend/models/
+backend/chrome_ext/
+backend/update/
+backend/settings.json
+backend/config.json
+data/
 *.log
-*.swp
-.DS_Store
-*.build
-*.dist
 
-# Local folder/files
-browser_data/
-log/
-mitm_config/
-temp/
-/models/*
-test/
-/dev_docs
-/_*.py
-MahjongCopilot.spec
-/settings*.json
-libriichi3p/*.pyd
-libriichi3p/*.so
-chrome_ext/
+# Local models & secrets
+models/*.pth
+.env
+.env.*
+
+# Local tooling data
+.workbuddy/
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

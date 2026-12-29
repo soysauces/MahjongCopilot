@@ -1,0 +1,18 @@
+[package]
+name = "mahjong-copilot-desktop"
+version = "1.0.0"
+description = "Desktop shell for Mahjong Copilot: launches and manages the Python backend"
+authors = ["Mahjong Copilot contributors"]
+license = "GPL-3.0-or-later"
+edition = "2021"
+rust-version = "1.77"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+
+[features]
+# This feature is used for production builds where `devPath` points to the filesystem.
+custom-protocol = ["tauri/custom-protocol"]
